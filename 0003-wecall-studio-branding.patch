@@ -1,0 +1,110 @@
+diff --git a/packages/studio-ui/src/web/components/Layout/Sidebar.scss b/packages/studio-ui/src/web/components/Layout/Sidebar.scss
+index ac5d81e..405782f 100644
+--- a/packages/studio-ui/src/web/components/Layout/Sidebar.scss
++++ b/packages/studio-ui/src/web/components/Layout/Sidebar.scss
+@@ -31,7 +31,7 @@
+ }
+ 
+ .sidebar {
+-  background-color: var(--shark);
++  background: #0b2a3f;
+   color: var(--seashell);
+   height: 100%;
+   position: relative;
+@@ -39,6 +39,11 @@
+   z-index: 999;
+   overflow: hidden;
+ 
++  &::before,
++  &::after {
++    background: transparent;
++  }
++
+   .logo {
+     display: block;
+     overflow-x: hidden;
+@@ -88,7 +93,7 @@
+         &:hover,
+         &:focus,
+         &:active {
+-          background: none !important;
++          background-color: rgba(255, 255, 255, 0.06);
+ 
+           &:not(.active) {
+             border-color: var(--gray);
+@@ -96,6 +101,7 @@
+         }
+ 
+         &.active {
++          background-color: rgba(255, 255, 255, 0.06);
+           border-color: var(--ocean);
+         }
+       }
+diff --git a/packages/studio-ui/src/web/components/Layout/Sidebar.tsx b/packages/studio-ui/src/web/components/Layout/Sidebar.tsx
+index b5ca019..b2db2a0 100644
+--- a/packages/studio-ui/src/web/components/Layout/Sidebar.tsx
++++ b/packages/studio-ui/src/web/components/Layout/Sidebar.tsx
+@@ -111,7 +111,7 @@ const Sidebar: FC<Props> = (props) => {
+   return (
+     <aside className={classnames(style.sidebar, 'bp-sidebar')}>
+       <a href="admin/" className={classnames(style.logo, 'bp-logo')} id="bp-menu_admin">
+-        <img width="19" src="assets/studio/ui/public/img/logo-icon.svg" alt="Botpress Logo" />
++        <img width="19" src="assets/studio/ui/public/img/logo-icon.svg" alt="Wecall Logo" />
+       </a>
+       <ul className={classnames('nav')}>
+         {window.IS_BOT_MOUNTED ? (
+diff --git a/packages/ui-shared/src/MainLayout/Menu/index.tsx b/packages/ui-shared/src/MainLayout/Menu/index.tsx
+index 6538ec9..e0e6225 100644
+--- a/packages/ui-shared/src/MainLayout/Menu/index.tsx
++++ b/packages/ui-shared/src/MainLayout/Menu/index.tsx
+@@ -21,7 +21,7 @@ const Menu: FC<MenuProps> = ({ items, className }) => {
+   return (
+     <aside className={cx(style.sidebar, className, 'bp-sidebar')}>
+       <a href="admin/" className={cx(style.logo, 'bp-logo')}>
+-        <img width="19" src="assets/studio/ui/public/img/logo-icon.svg" alt="Botpress Logo" />
++        <img width="19" src="assets/studio/ui/public/img/logo-icon.svg" alt="Wecall Logo" />
+       </a>
+       {!!items?.length && <ul className={cx('nav')}>{items.map(renderBasicItem)}</ul>}
+     </aside>
+diff --git a/packages/ui-shared/src/MainLayout/Menu/style.scss b/packages/ui-shared/src/MainLayout/Menu/style.scss
+index fe944da..4fc9e7f 100644
+--- a/packages/ui-shared/src/MainLayout/Menu/style.scss
++++ b/packages/ui-shared/src/MainLayout/Menu/style.scss
+@@ -13,7 +13,7 @@
+ }
+ 
+ .sidebar {
+-  background-color: var(--shark);
++  background: #0b2a3f;
+   color: var(--seashell);
+   height: 100%;
+   position: relative;
+@@ -21,6 +21,11 @@
+   z-index: 999;
+   overflow: hidden;
+ 
++  &::before,
++  &::after {
++    background: transparent;
++  }
++
+   .logo {
+     display: block;
+     overflow-x: hidden;
+@@ -70,7 +75,7 @@
+         &:hover,
+         &:focus,
+         &:active {
+-          background: none !important;
++          background-color: rgba(255, 255, 255, 0.06);
+ 
+           &:not(.active) {
+             border-color: var(--gray);
+@@ -78,6 +83,7 @@
+         }
+ 
+         &.active {
++          background-color: rgba(255, 255, 255, 0.06);
+           border-color: var(--ocean);
+         }
+       }
