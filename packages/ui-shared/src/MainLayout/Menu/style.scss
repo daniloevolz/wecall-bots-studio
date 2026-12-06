@@ -13,13 +13,18 @@
 }
 
 .sidebar {
-  background-color: var(--shark);
+  background: #0b2a3f;
   color: var(--seashell);
   height: 100%;
   position: relative;
   width: 40px;
   z-index: 999;
   overflow: hidden;
+
+  &::before,
+  &::after {
+    background: transparent;
+  }
 
   .logo {
     display: block;
@@ -70,7 +75,7 @@
         &:hover,
         &:focus,
         &:active {
-          background: none !important;
+          background-color: rgba(255, 255, 255, 0.06);
 
           &:not(.active) {
             border-color: var(--gray);
@@ -78,6 +83,7 @@
         }
 
         &.active {
+          background-color: rgba(255, 255, 255, 0.06);
           border-color: var(--ocean);
         }
       }
